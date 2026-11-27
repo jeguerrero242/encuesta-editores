@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="logo.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta del Equipo de Editores · ContentJet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#000; --panel:#0d0d0d; --panel2:#141414; --line:rgba(255,255,255,.1);
+--text:#f5f5f5; --mute:#9a9a9a; --lime:#d8fc14; --purple:#5546ff; --pink:#ff7bca;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(circle at 85% -10%,rgba(216,252,20,.16),transparent 38%),radial-gradient(circle at 0% 30%,rgba(85,70,255,.14),transparent 34%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+background-size:auto,auto,26px 26px;background-attachment:fixed}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;border-radius:8px;display:block}
+.right{display:flex;align-items:center;gap:12px}
+.count{font-size:12px;color:var(--mute);font-family:"Space Grotesk";letter-spacing:.08em;text-transform:uppercase}
+.count b{color:var(--lime);font-weight:700}
+.adminBtn{display:none;background:transparent;border:1px solid rgba(216,252,20,.5);color:var(--lime);border-radius:99px;padding:6px 12px;font:600 12px "Space Grotesk";letter-spacing:.06em;cursor:pointer}
+.adminBtn.show{display:inline-block}
+.prog{height:2px;background:rgba(255,255,255,.08)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--pink));transition:width .35s}
+.hero{padding:64px 0 28px}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:99px;padding:6px 14px;font-size:12px;color:var(--mute);font-family:"Space Grotesk";letter-spacing:.1em;text-transform:uppercase}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.hero h1{font-size:clamp(40px,8vw,68px);line-height:1;margin:22px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--lime),#f3ff8a 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c8c8c8;font-size:17px;max-width:560px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.meta span{font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);color:#d6d6d6}
+.meta b{color:var(--lime)}
+.sec{display:flex;align-items:center;gap:14px;margin:46px 0 14px}
+.sec .n{font-family:"Space Grotesk";font-weight:700;font-size:13px;color:#000;background:var(--lime);border-radius:8px;padding:4px 9px}
+.sec h2{font-size:22px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;transition:border-color .2s}
+.card.done{border-color:rgba(216,252,20,.35)}
+.q{display:flex;gap:14px;margin-bottom:16px}
+.q .num{flex:none;font-family:"Space Grotesk";font-weight:700;font-size:13px;color:var(--lime);border:1px solid rgba(216,252,20,.4);border-radius:8px;width:34px;height:26px;display:grid;place-items:center;margin-top:2px}
+.q h3{font-size:18px;line-height:1.35;font-weight:500}
+.q .note{display:block;font-family:Inter;font-size:14px;color:var(--mute);margin-top:6px;letter-spacing:0}
+.opts{display:grid;gap:9px}
+.opts.yn{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 15px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:rgba(255,255,255,.3);transform:translateX(2px)}
+.opt .r{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #666;display:grid;place-items:center;transition:all .15s}
+.opt.on{border-color:var(--lime);background:rgba(216,252,20,.07)}
+.opt.on .r{border-color:var(--lime);background:var(--lime)}
+.opt.on .r::after{content:"";width:6px;height:6px;border-radius:50%;background:#000}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.other{margin-top:10px;display:none}
+.other.show{display:block}
+input[type=text],textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#666}
+label.lbl{display:block;font-size:12px;color:var(--mute);margin-bottom:8px;font-family:"Space Grotesk";letter-spacing:.1em;text-transform:uppercase}
+.submit{margin:34px 0 80px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.btn{background:var(--lime);color:#000;border:0;border-radius:99px;padding:16px 34px;font-family:"Space Grotesk";font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(216,252,20,.3)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--lime);border:1px solid rgba(216,252,20,.5)}
+.hint{font-size:13px;color:var(--mute)}
+.err{color:var(--pink);font-size:14px;min-height:20px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#666;font-size:12px;text-align:center;font-family:"Space Grotesk";letter-spacing:.12em;text-transform:uppercase}
+#thanks{display:none;min-height:80vh;align-items:center;text-align:center;padding:60px 0}
+#thanks .inner{width:100%}
+.badge{width:96px;height:96px;margin:0 auto 26px;border-radius:24px;box-shadow:0 0 60px rgba(216,252,20,.35);animation:fly 2.4s ease-in-out infinite;display:block}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+#thanks h2{font-size:clamp(34px,6vw,52px);margin-bottom:12px}
+#thanks p{color:#c8c8c8;max-width:480px;margin:0 auto}
+.fallback{display:none;margin:26px auto 0;max-width:560px;text-align:left}
+.fallback textarea{min-height:170px;font-size:13px}
+.fallback .btn{margin-top:12px}
+/* admin results */
+#results{display:none;padding:40px 0 80px}
+#results h2{font-size:34px;margin-bottom:6px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.rq{margin-bottom:14px}
+.rq h3{font-size:16px;font-weight:500;margin-bottom:12px}
+.rowb{display:grid;grid-template-columns:1fr 40px;gap:4px 10px;align-items:center;font-size:14px;margin-bottom:8px}
+.rowb .lab{color:#d6d6d6}
+.rowb .val{text-align:right;font-family:"Space Grotesk";color:var(--lime);font-weight:700}
+.rowb .track{grid-column:1/-1;height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.rowb .track i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.txt{border-left:2px solid var(--lime);padding:6px 12px;margin-bottom:10px;font-size:14px;color:#ddd;white-space:pre-wrap}
+.txt small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.empty{color:var(--mute)}
+@media(max-width:560px){.card{padding:18px}.hero{padding-top:40px}.q h3{font-size:16px}.opts.yn{grid-template-columns:1fr}.count{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="wrap">
+<div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEXJ/xTD/w/D/w7D/wzC/wzE+hJzgR4DAwEYMoR/AAADmElEQVR42m2Vz2tVVxDHP3PeLbmvGN+cWNNUJO+H9VltS1pxY90ouBMa3HTVTQLVP8H/wV03XVhQKqUriyG4tFRDKVRQUpAuLOZHtbUJNGeSUHw28U4X5xrB9sKFA987Zz73O2fmyAVIqzO8+rw2FaEAv1Sc/o/oV6YVueAPHi0gHhMA0VogCY7OTWvB6qN7UV2IOaS17hDh3omkAXuoAFZvZ54X8f51Cr/xXAFTQgdfFK2/Yvg9axysnhGR0l7v+HfHniDNckATK8OjnwLLKkDSjs+d6/6GJ4sKnlw9GKaOS1iam44yiURcAHiONFoewUN3+5DCr/N1xoS02gGPgLiPKhC6obdjhAXyHr2NLuDXNrZvjnQABbTIWvAesLZ+Xt1Wb4yD4NAIQyXQDYehWumWSHPPnq2nUA4GYwEwArfBP+8CIP39HRAg5NzbU7A6VYNIfy4vAprIAN/oC0yZCqDQEIem3D9OdaTEF3k6aEJz6AmScwqdbD0PRuKILgKxA0oQ8FCdhQ1Y+V1BOgZxLv8gCJXiwKYCyG6QTztAENAKcMVntwwgLMHeF5EZVvlnV1hbSMA4yPdAkQ9iNvrUz2vzfNJFTAUgSNxxAtjovXHHEGASIZCEqpZuJdhdXIEWaMcJoEG2svihAu0jNYUREMaPqoGxCdAd6RgYlmnDD70+yOWF5QSEXt+QywtX51+wCMiZb9cMyDgf3z2pQsjGOhxsWF3CFlS2TIsATEALwpne0R6dfPxEAQpnab+pmNLnGiMIWMwvASoMSSD9c59tWCZw0dr4x9ehbSBxZHL4LIDPKFg23iGkugUVV8BTTVedMGgvAvCj4oqL4xBweHwFQmsRfHYK1mGrJRg0wtCzUt7dVdLkSbKPFFaUv95aYcBYIwxFXGePQzPGWEIV4Ys/mzQHY0FIxvI+2ynpMngheIKGDCEljVuHy6yt7YPV9gYMGAsisWVUJy7n2BSAr2YUiUojDJVSwvr7s+80cROF6o/cl1q3IKxPXLvz5pfHFHjYHGSx2AFZOl3dPanAynJluadeiizUBl7VepwQJgFP6eW4vNjOJTH7OzyfMARqNa1d3Jux3Rvzha47qJEisHkpnJrPo8TEpRj9ethUYiIJmt4eX4IIJFrtQ0EmP3AggjtUS4kIOI1NIzC8uTNuDUA8JZDhiV+0YHQ/DyU3oic13CBpOHB7mgLpZ4JXLoCb55UCZJT/uTrOKfwLOH5jI0ZwdmMAAAAASUVORK5CYII=" alt="ContentJet">CONTENTJET</div>
+<div class="right">
+<div class="count"><b id="cnt">0</b> / <span id="tot">0</span> respondidas</div>
+</div>
+</div>
+<div class="prog"><i id="prog"></i></div>
+</header>
+<main class="wrap" id="form">
+<section class="hero">
+<span class="tag"><i></i> Encuesta interna · Equipo de edición</span>
+<h1>Tu voz mueve <em>el proceso.</em></h1>
+<p>Queremos mejorar cómo trabajamos entre QA Creators, Postpro y Edición. Responde con honestidad: no hay respuestas buenas ni malas, y lo que digas se convierte en cambios reales.</p>
+<div class="meta"><span><b id="totMeta">13</b> preguntas</span><span><b>~6</b> minutos</span><span>Opción múltiple y <b>respuestas abiertas</b></span></div>
+</section>
+<div class="card" style="margin-top:8px">
+<label class="lbl" for="name">Tu nombre (opcional)</label>
+<input type="text" id="name" placeholder="Ej. Camila" autocomplete="name" maxlength="80">
+</div>
+<div id="qs"></div>
+<div class="sec"><span class="n">+</span><h2>Algo más</h2></div>
+<div class="card">
+<label class="lbl" for="comment">Comentarios o ideas adicionales (opcional)</label>
+<textarea id="comment" placeholder="Cuéntanos lo que no preguntamos…" maxlength="2000"></textarea>
+</div>
+<div class="submit">
+<div class="err" id="err" role="alert"></div>
+<button class="btn" id="send">Enviar respuestas</button>
+<div class="hint">Tus respuestas solo las ve quien administra la encuesta. No necesitas iniciar sesión.</div>
+</div>
+</main>
+<section class="wrap" id="thanks">
+<div class="inner">
+<img class="badge" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEXJ/xTD/w/D/w7D/wzC/wzE+hJzgR4DAwEYMoR/AAADmElEQVR42m2Vz2tVVxDHP3PeLbmvGN+cWNNUJO+H9VltS1pxY90ouBMa3HTVTQLVP8H/wV03XVhQKqUriyG4tFRDKVRQUpAuLOZHtbUJNGeSUHw28U4X5xrB9sKFA987Zz73O2fmyAVIqzO8+rw2FaEAv1Sc/o/oV6YVueAPHi0gHhMA0VogCY7OTWvB6qN7UV2IOaS17hDh3omkAXuoAFZvZ54X8f51Cr/xXAFTQgdfFK2/Yvg9axysnhGR0l7v+HfHniDNckATK8OjnwLLKkDSjs+d6/6GJ4sKnlw9GKaOS1iam44yiURcAHiONFoewUN3+5DCr/N1xoS02gGPgLiPKhC6obdjhAXyHr2NLuDXNrZvjnQABbTIWvAesLZ+Xt1Wb4yD4NAIQyXQDYehWumWSHPPnq2nUA4GYwEwArfBP+8CIP39HRAg5NzbU7A6VYNIfy4vAprIAN/oC0yZCqDQEIem3D9OdaTEF3k6aEJz6AmScwqdbD0PRuKILgKxA0oQ8FCdhQ1Y+V1BOgZxLv8gCJXiwKYCyG6QTztAENAKcMVntwwgLMHeF5EZVvlnV1hbSMA4yPdAkQ9iNvrUz2vzfNJFTAUgSNxxAtjovXHHEGASIZCEqpZuJdhdXIEWaMcJoEG2svihAu0jNYUREMaPqoGxCdAd6RgYlmnDD70+yOWF5QSEXt+QywtX51+wCMiZb9cMyDgf3z2pQsjGOhxsWF3CFlS2TIsATEALwpne0R6dfPxEAQpnab+pmNLnGiMIWMwvASoMSSD9c59tWCZw0dr4x9ehbSBxZHL4LIDPKFg23iGkugUVV8BTTVedMGgvAvCj4oqL4xBweHwFQmsRfHYK1mGrJRg0wtCzUt7dVdLkSbKPFFaUv95aYcBYIwxFXGePQzPGWEIV4Ys/mzQHY0FIxvI+2ynpMngheIKGDCEljVuHy6yt7YPV9gYMGAsisWVUJy7n2BSAr2YUiUojDJVSwvr7s+80cROF6o/cl1q3IKxPXLvz5pfHFHjYHGSx2AFZOl3dPanAynJluadeiizUBl7VepwQJgFP6eW4vNjOJTH7OzyfMARqNa1d3Jux3Rvzha47qJEisHkpnJrPo8TEpRj9ethUYiIJmt4eX4IIJFrtQ0EmP3AggjtUS4kIOI1NIzC8uTNuDUA8JZDhiV+0YHQ/DyU3oic13CBpOHB7mgLpZ4JXLoCb55UCZJT/uTrOKfwLOH5jI0ZwdmMAAAAASUVORK5CYII=" alt="">
+<h2 id="tTitle">¡Gracias por despegar con nosotros!</h2>
+<p id="tText">Recibimos tus respuestas. Con ellas vamos a ajustar el proceso entre QA Creators, Postpro y Edición.</p>
+<div class="fallback" id="fb">
+<label class="lbl" for="fbText">Copia tus respuestas y envíaselas a tu VE Lead</label>
+<textarea id="fbText" readonly></textarea>
+<button class="btn" id="copy">Copiar respuestas</button>
+</div>
+</div>
+</section>
+<footer>ContentJet · Contenido que despega</footer>
+<script>
+/* type: "choice" (opciones + Otro), "yn" (Sí / No), "open" (texto libre) */
+const SECTIONS=[
+{t:"Material que llega de QA Creators",q:[
+{type:"choice",q:"¿Sientes que los clips que llegan de QA Creators vienen bien nombrados y organizados todo el tiempo?",o:["Sí, casi siempre vienen claros y ordenados","A veces, depende del proyecto o de la persona","Casi nunca, muchas veces toca buscar y reorganizar","Nunca vienen organizados"]},
+{type:"choice",q:"Cuando el material llega desordenado, ¿cuánto tiempo pierdes aproximadamente por proyecto?",o:["Nada o casi nada (menos de 10 min)","Entre 10 y 30 minutos","Entre 30 minutos y 1 hora","Más de 1 hora"]},
+{type:"choice",q:"¿Qué te ayudaría más a recibir el material mejor organizado?",o:["Una nomenclatura estándar para nombrar los clips","Una estructura de carpetas fija por proyecto","Un brief corto que acompañe cada entrega","Una revisión rápida de QA antes de pasar el material","No anexar los clips malos o los que se enviaron a revisión, solo los correctos a usar"]}]},
+{t:"Clientes y proyectos nuevos",q:[
+{type:"choice",q:"Si llega feedback de un cliente o un proyecto nuevo, ¿te gustaría tener una llamada para conocer mejor a ese cliente?",o:["Sí, siempre que sea un cliente o proyecto nuevo","Solo cuando el feedback sea complejo o crítico","Prefiero un resumen escrito en lugar de una llamada","No es necesario"]},
+{type:"choice",q:"¿Qué información del cliente te sería más útil tener antes de editar?",o:["Estilo, tono y referencias visuales del cliente","Objetivo del video y público al que va dirigido","Ejemplos de videos aprobados anteriormente","Historial de feedback y errores recurrentes"]},
+{type:"choice",q:"Cuando recibes feedback del cliente, ¿qué tan claro suele ser?",o:["Muy claro, sé exactamente qué cambiar","Claro, pero a veces faltan detalles","Confuso, suelo tener que preguntar para entenderlo","Muy confuso o contradictorio"]}]},
+{t:"Alineación y mejoras",q:[
+{type:"choice",q:"¿Crees que una llamada cada 15 días con QA sería buena para alinearnos y dar claridad entre equipos?",o:["Sí, me parece muy útil","Sí, pero que sea corta (15–20 minutos)","Mejor una vez al mes","Prefiero comunicarnos por chat cuando haga falta"]},
+{type:"open",q:"¿Qué tipo de proyectos o clientes sientes que se podrían mejorar en muchas cosas?",note:"Nombra el cliente y/o proyecto y cuéntanos qué mejorarías.",ph:"Ej. Cliente X / Proyecto Y: el feedback llega tarde y…"}]},
+{t:"Proceso y día a día",q:[
+{type:"choice",q:"¿Cuál de estos puntos sientes que más frena tu trabajo hoy?",o:["Material desordenado o incompleto","Feedback tardío o poco claro","Tiempos de entrega muy ajustados","Falta de comunicación entre equipos"]},
+{type:"open",q:"¿En qué te gustaría que Jorge se enfoque en los entrenamientos? ¿Algo específico que quieras aprender?",ph:"Ej. color, motion graphics, ritmo de edición, atajos de CapCut…"},
+{type:"yn",q:"¿Te gusta la idea de tener llamadas cortas con Jorge, de 15 minuticos en la mañana, para pequeñas actualizaciones?",note:"Sería un espacio de comunicación entre nosotros."}]},
+{t:"Cierre",q:[
+{type:"choice",q:"Si pudieras cambiar UNA sola cosa del proceso ahora mismo, ¿cuál sería?",o:["La organización y nombres de los clips","La comunicación con QA y Postpro","La claridad del feedback de clientes","Los tiempos y la carga de trabajo"]},
+{type:"open",q:"¿Hay algo a lo que deseas que Jorge le dé visibilidad o que pueda mejorar para Postproducción?",note:"Si tienes feedback para mí, por favor anéxalo también: me gustaría saber en qué puedo mejorar para ustedes, equipo.",ph:"Escribe aquí tu respuesta y tu feedback…"}]}
+];
+SECTIONS.forEach(s=>s.q.forEach(x=>{if(x.type==="yn")x.o=["Sí","No"]}));
+const flat=[];SECTIONS.forEach(s=>s.q.forEach(x=>flat.push(x)));
+const state=flat.map(()=>({c:null,other:"",text:""}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("tot").textContent=flat.length;$("totMeta").textContent=flat.length;
+function build(){
+let n=0,html="";
+SECTIONS.forEach((s,si)=>{
+html+=`<div class="sec"><span class="n">0${si+1}</span><h2>${s.t}</h2></div>`;
+s.q.forEach(x=>{
+const i=n++;
+html+=`<div class="card" id="c${i}"><div class="q"><span class="num">${String(i+1).padStart(2,"0")}</span><h3>${x.q}${x.note?`<span class="note">${x.note}</span>`:""}</h3></div>`;
+if(x.type==="open"){
+html+=`<textarea data-ti="${i}" maxlength="2000" placeholder="${x.ph||"Escribe tu respuesta…"}" aria-label="${x.q}"></textarea></div>`;
+return;
+}
+const opts=x.type==="yn"?x.o:x.o.concat(["Otro:"]);
+html+=`<div class="opts${x.type==="yn"?" yn":""}" role="radiogroup" aria-label="${x.q}">`;
+opts.forEach((t,k)=>{html+=`<button type="button" class="opt" role="radio" aria-checked="false" data-i="${i}" data-k="${k}"><span class="r"></span><span>${t}</span></button>`});
+html+=`</div>`;
+if(x.type==="choice")html+=`<div class="other" id="o${i}"><input type="text" placeholder="Escribe tu respuesta…" maxlength="300" data-oi="${i}"></div>`;
+html+=`</div>`;
+});
+});
+$("qs").innerHTML=html;
+}
+function answered(x,st){
+if(x.type==="open")return st.text.trim().length>0;
+if(st.c===null)return false;
+if(x.type==="choice"&&st.c===x.o.length)return st.other.trim().length>0;
+return true;
+}
+function refresh(){
+let done=0;
+flat.forEach((x,i)=>{const ok=answered(x,state[i]);if(ok)done++;$("c"+i).classList.toggle("done",ok)});
+$("cnt").textContent=done;
+$("prog").style.width=(done/flat.length*100)+"%";
+}
+document.addEventListener("click",e=>{
+const b=e.target.closest(".opt");if(!b)return;
+const i=+b.dataset.i,k=+b.dataset.k,x=flat[i];
+state[i].c=k;
+document.querySelectorAll(`#c${i} .opt`).forEach(o=>{const on=o===b;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)});
+if(x.type==="choice"){
+const isOther=k===x.o.length;
+$("o"+i).classList.toggle("show",isOther);
+if(isOther)$("o"+i).querySelector("input").focus();
+}
+$("err").textContent="";refresh();
+});
+document.addEventListener("input",e=>{
+const d=e.target.dataset;
+if(d.oi!==undefined){state[+d.oi].other=e.target.value;refresh()}
+if(d.ti!==undefined){state[+d.ti].text=e.target.value;refresh()}
+});
+function payload(){
+return{
+name:$("name").value.trim(),
+answers:flat.map((x,i)=>{
+const st=state[i];
+if(x.type==="open")return{n:i+1,type:"open",question:x.q,answer:st.text.trim(),other:""};
+const isO=x.type==="choice"&&st.c===x.o.length;
+return{n:i+1,type:x.type,question:x.q,answer:isO?"Otro":x.o[st.c],other:isO?st.other.trim():""};
+}),
+comment:$("comment").value.trim(),
+submittedAt:new Date().toISOString()
+};
+}
+function asText(p){
+return "ENCUESTA EQUIPO DE EDITORES · CONTENTJET\n"+(p.name?"Nombre: "+p.name+"\n":"")+"\n"+
+p.answers.map(a=>a.n+". "+a.question+"\n   → "+a.answer+(a.other?": "+a.other:"")).join("\n")+
+(p.comment?"\n\nComentarios: "+p.comment:"");
+}
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwxJgkU6PlDBT-sXT40bHzAc3fCnaocgIIxdMurk-VwM2gCvGX0MVeeWjO3Y6yRT-w6Hw/exec";
+async function saveRemote(p){
+try{
+const r=await fetch(ENDPOINT,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});
+const j=await r.json();return !!(j&&j.ok);
+}catch(e){
+try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});return true}catch(e2){return false}
+}
+}
+$("send").addEventListener("click",async()=>{
+const missing=flat.findIndex((x,i)=>!answered(x,state[i]));
+if(missing>-1){
+const x=flat[missing],st=state[missing];
+$("err").textContent="Falta responder la pregunta "+(missing+1)+(x.type==="choice"&&st.c!==null?" (escribe tu respuesta en “Otro”).":".");
+$("c"+missing).scrollIntoView({behavior:"smooth",block:"center"});return;
+}
+const btn=$("send");btn.disabled=true;btn.textContent="Enviando…";
+const p=payload();
+const ok=await saveRemote(p);
+$("form").style.display="none";$("thanks").style.display="flex";window.scrollTo(0,0);
+if(!ok){
+$("tTitle").textContent="Casi listo: copia tus respuestas";
+$("tText").textContent="No pude guardarlas automáticamente. Cópialas y envíaselas a tu VE Lead.";
+$("fbText").value=asText(p);$("fb").style.display="block";
+}
+});
+$("copy").addEventListener("click",async()=>{
+const t=$("fbText");t.select();
+try{await navigator.clipboard.writeText(t.value);$("copy").textContent="¡Copiado!"}catch(e){$("copy").textContent="Selecciona el texto y copia (Ctrl/Cmd + C)"}
+});
+build();refresh();
+</script>
+</body>
+</html>
